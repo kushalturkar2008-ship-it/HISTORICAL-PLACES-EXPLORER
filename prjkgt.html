@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Indian Historical Places Explorer</title>
+<style>
+  body {
+    font-family: Arial;
+    background-color: #fff3e0;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    color: #bf360c;
+  }
+
+  select {
+    width: 250px;
+    padding: 8px;
+    margin: 5px;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+    color: white;
+    background-color: #bf360c;
+    border: 1px solid #bf360c;
+  }
+
+  .box {
+    width: 400px;
+    padding: 20px;
+    margin: 20px;
+    border: 5px solid #bf360c;
+    background-color: white;
+    text-align: left;
+  }
+
+  /* Shuru me sirf Home page dikhega */
+  .page {
+    display: none;
+  }
+
+  #home {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<header>
+<div style = " background-color
+: orange ">
+<IMG SRC= "C:\Users\kusha\OneDrive\Pictures\Pictures\Screenshots\Screenshot 2026-10-01 144604.png" width="1450" style = "margin:10px " >
+        <h3> for more info</h3>
+        <p><a href="https://www.mitsgwalior.in" target="_blank">Visit MITS Website</a></p>
+</header>
+
+<!-- PAGE 1: HOME -->
+<div id="home" class="page">
+  <h1>Indian Historical Places Explorer</h1>
+  <p>Choose a category to explore</p>
+
+  <button onclick="showPage('forts')">Forts</button>
+  <button onclick="showPage('temples')">Temples</button>
+  <button onclick="showPage('monuments')">Monuments</button> <br> 
+<img src ="https://images.news18.com/ibnlive/uploads/2023/04/world-heritage-day-2023-history-significance-theme-16817273463x2.jpg" height="400" width="900" >
+
+</div>
+
+<!-- PAGE 2: FORTS -->
+<div id="forts" class="page">
+  <h1>Famous Forts of India</h1>
+<img src="https://i.pinimg.com/originals/81/4c/ea/814cead3305e099f3b15f3a5d9e21d57.jpg" height="250" width="400">
+<img src ="https://wallpaperaccess.com/full/8548947.jpg" height="250" width="420" > 
+<img src ="https://s7ap1.scene7.com/is/image/incredibleindia/golconda-fort-hyderabad-secunderabad-telangana-3-musthead-hero?qlt=82&ts=1726652909392" height="250" width="420" > 
+
+  <select id="fortSelect">
+    <option value="red">Red Fort </option>
+    <option value="amer">Amer Fort</option>
+    <option value="golconda">Golconda Fort</option>
+    <option value="mehrangarh">Mehrangarh Fort</option>
+  </select><br>
+
+  <button onclick="showFort()">Show Details</button>
+  <button onclick="showPage('home')">Home</button>
+
+  <div class="box">
+    <p id="fortInfo">Select a fort and click Show Details</p>
+  </div>
+</div>
+
+<!-- PAGE 3: TEMPLES -->
+<div id="temples" class="page">
+  <h1>Famous Temples of India</h1>
+<img src ="https://aisadeshhaimera.com/wp-content/uploads/2025/12/Konark-Sun-Temple.jpg" height="250" width="422" >
+<img src ="https://1.bp.blogspot.com/-x7BPLG3lXSk/YGBA8fj1-kI/AAAAAAAAEn8/ZDwxTZ6pMTM55aGiMantwe3inzpdCzB5gCLcBGAsYHQ/s1024/big-temple2.jpg" height="250" width="400">
+<img src ="https://wallpaperaccess.com/full/6697118.jpg" height="250" width="430">
+
+  <select id="templeSelect">
+    <option value="konark">Konark Sun Temple</option>
+    <option value="brihadeeswarar">Brihadeeswarar Temple</option>
+    <option value="meenakshi">Meenakshi Temple</option>
+    <option value="khajuraho">Khajuraho Temples</option>
+  </select><br>
+
+  <button onclick="showTemple()">Show Details</button>
+  <button onclick="showPage('home')">Home</button>
+
+  <div class="box">
+    <p id="templeInfo">Select a temple and click Show Details</p>
+  </div>
+</div>
+
+<!-- ============ PAGE 4: MONUMENTS ============ -->
+<div id="monuments" class="page">
+  <h1>Famous Monuments of India</h1>
+<img src = "https://images.pexels.com/photos/28749618/pexels-photo-28749618.jpeg?cs=srgb&dl=pexels-artosuraj-28749618.jpg&fm=jpg" height="250" width="390">
+<img src = "https://wallpapercave.com/wp/wp5907955.jpg"height="250" width="340">
+<img src ="https://wallpaperaccess.com/full/4850875.jpg" height ="250" width="380">
+<img src ="https://wallpaperaccess.com/full/4455652.jpg" height ="250" width="330">  
+<select id="monumentSelect">
+    <option value="taj">Taj Mahal</option>
+    <option value="qutub">Qutub Minar</option>
+    <option value="gateway">Gateway of India</option>
+    <option value="indiagate">India Gate</option>
+  </select><br>
+
+  <button onclick="showMonument()">Show Details</button>
+  <button onclick="showPage('home')">Home</button>
+
+  <div class="box">
+    <p id="monumentInfo">Select a monument and click Show Details</p>
+  </div>
+</div>
+
+<script>
+  // Page change karne ka function
+  function showPage(pageName) {
+    // Pehle saare pages chhupao
+    document.getElementById("home").style.display = "none";
+    document.getElementById("forts").style.display = "none";
+    document.getElementById("temples").style.display = "none";
+    document.getElementById("monuments").style.display = "none";
+
+    // Phir selected page dikhao
+    document.getElementById(pageName).style.display = "block";
+  }
+
+  // Forts ki details dikhane ka function
+  function showFort() {
+    var choice = document.getElementById("fortSelect").value;
+    var name = "";
+    var place = "";
+    var built = "";
+    var info = "";
+
+    if (choice === "red") {
+      name = "Red Fort";
+      place = "Delhi";
+      built = "1648, by Shah Jahan";
+      info = "A huge red sandstone fort of the Mughal emperors. The Prime Minister hoists the national flag here every Independence Day.";
+    } else if (choice === "amer") {
+      name = "Amer Fort";
+      place = "Jaipur, Rajasthan";
+      built = "1592, by Raja Man Singh I";
+      info = "Famous for its beautiful palaces, mirror work (Sheesh Mahal) and its view over Maota Lake.";
+    } else if (choice === "golconda") {
+      name = "Golconda Fort";
+      place = "Hyderabad, Telangana";
+      built = "Expanded by the Qutb Shahi dynasty (16th-17th century)";
+      info = "Known for its clever sound system and strong walls. The area was once famous for diamond trade.";
+    } else {
+      name = "Mehrangarh Fort";
+      place = "Jodhpur, Rajasthan";
+      built = "1459, by Rao Jodha";
+      info = "A massive fort standing on a high hill above the blue city of Jodhpur.";
+    }
+
+    document.getElementById("fortInfo").innerHTML =
+      "<h2>" + name + "</h2>" +
+      "<p><b>Location:</b> " + place + "</p>" +
+      "<p><b>Built:</b> " + built + "</p>" +
+      "<p>" + info + "</p>";
+  }
+
+  // Temples ki details dikhane ka function
+  function showTemple() {
+    var choice = document.getElementById("templeSelect").value;
+    var name = "";
+    var place = "";
+    var built = "";
+    var info = "";
+
+    if (choice === "konark") {
+      name = "Konark Sun Temple";
+      place = "Konark, Odisha";
+      built = "13th century, by King Narasimhadeva I";
+      info = "Built in the shape of a giant chariot of the Sun God with carved stone wheels. It is a UNESCO World Heritage Site.";
+    } else if (choice === "brihadeeswarar") {
+      name = "Brihadeeswarar Temple";
+      place = "Thanjavur, Tamil Nadu";
+      built = "1010 CE, by Raja Raja Chola I";
+      info = "A great example of Chola architecture with a very tall tower (vimana) above the main shrine.";
+    } else if (choice === "meenakshi") {
+      name = "Meenakshi Temple";
+      place = "Madurai, Tamil Nadu";
+      built = "Ancient origins; present form mostly 17th century";
+      info = "Famous for its colourful gopurams (gateway towers) covered with thousands of sculptures.";
+    } else {
+      name = "Khajuraho Temples";
+      place = "Khajuraho, Madhya Pradesh";
+      built = "950-1050 CE, by the Chandela dynasty";
+      info = "A group of temples known for their detailed and artistic stone carvings.";
+    }
+
+    document.getElementById("templeInfo").innerHTML =
+      "<h2>" + name + "</h2>" +
+      "<p><b>Location:</b> " + place + "</p>" +
+      "<p><b>Built:</b> " + built + "</p>" +
+      "<p>" + info + "</p>";
+  }
+
+  // Monuments ki details dikhane ka function
+  function showMonument() {
+    var choice = document.getElementById("monumentSelect").value;
+    var name = "";
+    var place = "";
+    var built = "";
+    var info = "";
+
+    if (choice === "taj") {
+      name = "Taj Mahal";
+      place = "Agra, Uttar Pradesh";
+      built = "1632-1653, by Shah Jahan";
+      info = "A white marble tomb built in memory of Mumtaz Mahal. It is one of the Seven Wonders of the World.";
+    } else if (choice === "qutub") {
+      name = "Qutub Minar";
+      place = "Delhi";
+      built = "Started in 1199 by Qutb-ud-din Aibak";
+      info = "A tall tower of red sandstone with beautiful carvings. It is one of the tallest brick minarets in the world.";
+    } else if (choice === "gateway") {
+      name = "Gateway of India";
+      place = "Mumbai, Maharashtra";
+      built = "Completed in 1924";
+      info = "A large arch monument built near the sea, in memory of the visit of King George V to India.";
+    } else {
+      name = "India Gate";
+      place = "New Delhi";
+      built = "1931";
+      info = "A war memorial dedicated to Indian soldiers who died in World War I.";
+    }
+
+    document.getElementById("monumentInfo").innerHTML =
+      "<h2>" + name + "</h2>" +
+      "<p><b>Location:</b> " + place + "</p>" +
+      "<p><b>Built:</b> " + built + "</p>" +
+      "<p>" + info + "</p>";
+  }
+</script>
+
+</body>
+</html>
